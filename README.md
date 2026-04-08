@@ -71,10 +71,13 @@ bicep local-deploy .\windows.bicepparam
 5. Clone DSC: `git clone https://github.com/powershell/DSC.git`
 6. Clone Bicep: `git clone https://github.com/azure/bicep.git`
 7. Open this project's multi-root workspace: `code bicep-types-dsc/bicep-types-dsc.code-workspace`
+8. Build this project's facade (until Bicep can launch an external extension):
+    - `dotnet publish -c release -r win-x64`
 9. Run `Publish Extension` VS Code workspace build task, equivalent to:
-    - `cd dsc && ./build.ps1 -Project dsc-bicep-ext`
+    - `cd DSC && ./build.ps1 -Project dsc-bicep-ext`
     - `cd bicep-types-dsc && npm start` (need to `npm install` first)
 10. Run `Build CLI` VS Code Bicep task, equivalent to:
+    - Checkout feature branch with Oras support:
     - `cd bicep && dotnet build src/Bicep.Cli/Bicep.Cli.csproj`
 
 DSC sometimes needs the CFS Cargo feed updated. A Microsoft employee can add

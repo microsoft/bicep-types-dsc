@@ -1,9 +1,10 @@
 {
   "experimentalFeaturesEnabled": {
-    "localDeploy": true
+    "localDeploy": true,
+    "ociEnabled": true
   },
   "extensions": {
-    // "dsc": "br:contosobicepdsc1.azurecr.io/extensions/dsc:latest"
-    "dsc": "./out/dsc.tgz"
+    "dsc": "br:ghcr.io/microsoft/bicep-types-dsc:latest"
+    // "dsc": "./out/dsc.tgz"
   }
 }

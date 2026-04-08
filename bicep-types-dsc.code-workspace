@@ -56,7 +56,7 @@
         }
       },
       {
-        "name": "Publish to ACR",
+        "name": "Publish to GitHub",
         "type": "coreclr",
         "request": "launch",
         "program": "${workspaceFolder:bicep}/src/Bicep.Cli/bin/Debug/net10.0/bicep",
@@ -65,14 +65,15 @@
           "publish-extension",
           "${workspaceFolder:bicep-types-dsc}/out/index.json",
           "--bin-win-x64",
-          "${workspaceFolder:DSC}/bin/release/dsc-bicep-ext.exe",
+          "${workspaceFolder:bicep-types-dsc}/src/bin/Release/net10.0/win-x64/publish/bicep-ext-dsc.exe",
           "--target",
-          "br:contosobicepdsc1.azurecr.io/extensions/dsc:latest",
+          "br:ghcr.io/microsoft/bicep-types-dsc:latest",
           "--force"
         ],
         "env": {
           "BICEP_TRACING_ENABLED": "true",
           "BICEP_TRACING_VERBOSITY": "basic",
+          "BICEP_EXPERIMENTAL_OCI": "true"
         },
         "cwd": "${workspaceFolder:bicep}/src/Bicep.Cli",
         "console": "internalConsole",
@@ -101,7 +102,7 @@
         "label": "Local Deploy",
         "detail": "Runs bicep local-deploy",
         "type": "shell",
-        "command": "bicep local-deploy ${input:bicepParam}.bicepparam 2> ${input:bicepParam}.log",
+        "command": "${workspaceFolder:bicep}/src/Bicep.Cli/bin/Debug/net10.0/bicep local-deploy ${input:bicepParam}.bicepparam 2> ${input:bicepParam}.log",
         "options": {
           "cwd": "${workspaceFolder:bicep-types-dsc}",
           "env": {

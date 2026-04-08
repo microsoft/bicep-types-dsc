@@ -117,6 +117,8 @@ async function main(): Promise<number> {
       .filter((resource) => resource.kind === "resource")
       // Debug builds contain a bunch of Test resources
       .filter((resource) => !resource.type.startsWith("Test/"))
+      // And Adapted resources
+      .filter((resource) => !resource.type.startsWith("Adapted/"))
       // TODO: snake_case resource name is crashing Bicep
       .filter(
         (resource) => resource.type !== "Microsoft.OpenSSH.SSHD/sshd_config",
