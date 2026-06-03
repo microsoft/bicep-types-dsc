@@ -92,7 +92,8 @@
           "example",
           "macos",
           "windows",
-          "winget"
+          "winget",
+          "demo"
         ],
         "default": "example"
       }
