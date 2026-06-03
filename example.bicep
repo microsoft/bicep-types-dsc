@@ -5,7 +5,6 @@ resource osInfo 'Microsoft/OSInfo@0.1.0' existing = {}
 output osInfo object = osInfo
 
 resource pwshScript 'Microsoft.DSC.Transitional/PowerShellScript@0.1.0' = {
-    setScript: 'Get-Date'
+    setScript: '(Get-Uptime).TotalDays'
 }
-
-output date array = pwshScript.output
+output pwsh array = pwshScript.output ?? []
